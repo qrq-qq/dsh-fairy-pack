@@ -1,6 +1,6 @@
 {
   "name": "dsh-fairy-voice",
-  "version": "1.0.23",
+  "version": "1.0.25",
   "type": "module",
   "description": "Fairy speech replies for DeepSeek Harness: GPT-SoVITS bridge, composer voice card, play button and auto-read",
   "exports": {
@@ -12,6 +12,9 @@
     "index.js",
     "client.js",
     "bootstrap.mjs",
+    "assets/fairy-model.zip",
+    "assets/fairy-runtime.zip.part01",
+    "assets/fairy-runtime.zip.part02",
     "cordis.patch.yml",
     "voice.config.json",
     "README.md"

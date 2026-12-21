@@ -40,6 +40,10 @@ Fairy 语音回复：回复下方播放按钮 + 自动朗读，桥接本地 GPT-
 模型 zip 根目录放 `fairy-model.json`：`{ "t2sWeights": "...", "vitsWeights": "...", "refAudio": "...", "refText": "..." }`。
 清单里的路径一律相对各自 zip 根目录；首次启动会自动下载、校验、解包、回写配置，之后不再联网。
 
+一键安装包还内置了 `assets/fairy-model.zip`：运行时清单就绪后，若模型目录里还没有 `fairy-model.json`，自举会先校验这份模型（与清单的 `model.sha256` 一致）并直接解包，不访问网络。已有模型不会被覆盖；没有内置文件的轻量包仍按上面的 `model.url` 下载。
+
+一键安装包同时内置运行时分卷 `assets/fairy-runtime.zip.part01`、`part02`：运行时目录缺少 `fairy-runtime.json` 时，按顺序流式拼成 `runtime.zip`，核对 `runtime.sha256`（与上面 `voice.config.json` 的运行时哈希一致）后离线解包，不访问网络。已有运行时会被直接复用；没有内置分卷的轻量包才按 `runtime.url` 下载。
+
 ### B. 已有运行时
 
 直接把 `python`、`apiScript`、`serviceDir`、`bertPath`、`hubertPath`、`t2sWeights`、`vitsWeights`、`refAudio`、`refText` 填成绝对路径，`autoStart` 改 `true`。
@@ -47,6 +51,6 @@ Fairy 语音回复：回复下方播放按钮 + 自动朗读，桥接本地 GPT-
 ## 说明
 
 - 开关在哪：`语音`（总开关）、`音量`、`自动朗读` 三行在一块 124px 的卡片里，挂在输入区灰底带右端、跟输入框顶部对齐；切会话、被审批卡片占用、或被提问卡（`ask_user_question` 的选项卡）占用时自动让位。提问卡那条此前会把卡片甩到窗口左上角，1.0.2 起与审批一致：整张隐藏，问题答完再出现。
-- 模型权重体积大且通常带自定义音色，不适合塞进 npm 包；用上面的 zip 分发。
+- 轻量 npm 包不携带模型权重与运行时；需要开箱即用、无需联网下载的分发请用带 `assets/fairy-model.zip` 和 `assets/fairy-runtime.zip.part*` 的一键安装包。
 - 解包走内置实现（stored/deflate），不依赖系统 unzip 或 PowerShell。
 - 下载与解包日志写在 `~/.dsh/fairy-voice/service.log`。

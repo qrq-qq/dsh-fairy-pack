@@ -1,6 +1,6 @@
 {
   "name": "dsh-fairy-pack",
-  "version": "1.0.134",
+  "version": "1.0.137",
   "type": "module",
   "description": "Fairy Pack: H.D.D. skin + composer trim + Fairy voice + persona preset for DeepSeek Harness",
   "license": "MIT",
@@ -25,8 +25,8 @@
   ],
   "dependencies": {
     "dsh-fairy-composer": "^1.0.1",
-    "dsh-fairy-splash": "^1.0.97",
-    "dsh-fairy-voice": "^1.0.23"
+    "dsh-fairy-splash": "^1.0.98",
+    "dsh-fairy-voice": "^1.0.25"
   },
   "exports": {
     "./package.json": "./package.json"

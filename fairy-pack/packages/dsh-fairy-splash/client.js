@@ -2011,6 +2011,11 @@ html[data-fairy-skin] .fs-rail-stats::after {
   color: #7f96bb;
   word-break: break-all;
 }
+
+/* Conversation panel: square top-left corner, flush with the rail and title strip. */
+html[data-fairy-skin] .mP3x-q_centerCol {
+  border-top-left-radius: 0 !important;
+}
 `
 
     /* ------------------------------------------------------------------

@@ -881,10 +881,20 @@ window.__ModuleLoader__.load({
          * A side editor takes the right part of the window, and the rail has no
          * room left: docked to the window it lands on the code, hugging the
          * capsule it lands on the panel edge. Neither is where a voice control
-         * belongs, so step out while the column is that narrow. With no panel the
-         * gap between the capsule and the window edge is only the padding.
+         * belongs, so step out while the right panel is actually open.
+         *
+         * Do not infer that from the gap between the capsule and the window
+         * edge: the capsule has a maximum width and stays centred in the centre
+         * column, so on a maximized or fullscreen window that gap grows past
+         * 180px even though the whole right side belongs to the conversation.
+         * Measuring the centre column itself tells the two states apart.
          */
-        if (window.innerWidth - capsuleBox.right > 180) {
+        const centerColumn = document.querySelector('[class*="_centerCol"]')
+        const centerColumnBox = centerColumn === null ? null : centerColumn.getBoundingClientRect()
+        const rightPanelOpen = centerColumnBox !== null
+          && centerColumnBox.width > 0
+          && window.innerWidth - centerColumnBox.right > 24
+        if (rightPanelOpen) {
           hide()
           return
         }
